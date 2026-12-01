@@ -1,0 +1,43 @@
+{
+    "navbar": {
+        "inputSearch": "Search a place in Arica",
+        "cambiarTema": "Toggle theme",
+        "cambiarIdioma": "Change language"
+    },
+    "comun": {
+        "ida": "Outbound",
+        "vuelta": "Return",
+        "linea": "Line",
+        "sinRecorrido": "Route not available yet"
+    },
+    "tarifa": {
+        "diurna": "Day",
+        "nocturna": "Night",
+        "ahora": "Fare now"
+    },
+    "sidebar": {
+        "lineas": "Lines",
+        "favoritos": "Favorites",
+        "sinFavoritos": "You have no saved stops yet."
+    },
+    "radar": {
+        "tuUbicacion": "Your location",
+        "sinCercanas": "No shared taxis found within {{metros}} meters.",
+        "cercanas": "Shared taxis passing nearby",
+        "usarComoOrigen": "Start from here",
+        "origenFijado": "Starting point"
+    },
+    "viaje": {
+        "titulo": "How to get there",
+        "sinOpciones": "No direct shared taxi between your starting point and this destination.",
+        "consejoOrigen": "Turn on your location or choose a starting point to see which shared taxi to take.",
+        "toma": "Take {{linea}} ({{sentido}})",
+        "caminaHasta": "Walk {{distancia}} to the route",
+        "viaja": "Ride {{distancia}}",
+        "caminaDesde": "Get off and walk {{distancia}}",
+        "mejorOpcion": "Best option",
+        "verEnMapa": "Show on map",
+        "subida": "Get on here",
+        "bajada": "Get off here"
+    }
+}

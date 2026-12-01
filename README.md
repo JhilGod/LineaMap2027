@@ -1,0 +1,108 @@
+# LineaMap
+
+App para encontrar qué **colectivo** tomar en **Arica**, Chile. Muestra en el mapa los recorridos de ida y vuelta de cada línea, los paraderos y, dado un origen y un destino, recomienda qué línea tomar, en qué sentido, cuánto caminar y cuánto cuesta el pasaje.
+
+Funciona en el navegador, como app de escritorio (Electron) y como app Android (Capacitor). Está disponible en español e inglés, pensando en turistas.
+
+## Funcionalidades
+
+- **Mapa de líneas**: recorrido de ida y vuelta de cada línea, con colores y animación de sentido.
+- **Cómo llegar**: con tu ubicación (GPS) o un punto de partida elegido ("Salir desde aquí") y un destino buscado, muestra las líneas directas ordenadas por conveniencia:
+  - respeta el sentido del recorrido (no recomienda un colectivo que va hacia el otro lado);
+  - indica cuánto caminar hasta la ruta, cuánto viajar y cuánto caminar al bajar;
+  - marca en el mapa dónde subir y dónde bajar.
+- **Tarifa según la hora**: muestra si corresponde la tarifa diurna o la nocturna (ver `src/utils/tarifa.js`).
+- **Paraderos** con foto, dirección, líneas que pasan y favoritos.
+- **Español / inglés**: según el idioma del dispositivo, con botón para cambiar.
+- **Tema claro / oscuro**.
+- **Panel de administración** (`/login` → `/admin`) para registrar líneas dibujando su recorrido y paraderos.
+
+## Tecnologías
+
+| Parte | Tecnología |
+| --- | --- |
+| Interfaz | React 19 + Vite |
+| Mapa | Leaflet + React Leaflet, mapas de OpenStreetMap |
+| Búsqueda de lugares | Nominatim (OpenStreetMap) |
+| Datos y login | Firebase (Firestore + Authentication) |
+| Cálculos geográficos | Turf + planificador propio (`src/utils/planificador.js`) |
+| Idiomas | i18next |
+| Escritorio / Android | Electron / Capacitor |
+
+## Estructura
+
+```text
+.
+├── src/
+│   ├── components/      Componentes reutilizables (Button, Input, Logo...)
+│   ├── config/          Firebase y plataformas
+│   ├── context/         Estado global (configuración, sesión)
+│   ├── i18n/            Idiomas (locales/es.json, locales/en.json)
+│   ├── pages/
+│   │   ├── mapa/        Vista pública: mapa, buscador, menú lateral
+│   │   ├── auth/        Login de administradores
+│   │   └── admin/       CRUD de líneas y paraderos
+│   ├── services/        Lectura de datos desde Firestore
+│   └── utils/           Formatos de datos, planificador, radar, tarifas
+├── electron/            App de escritorio
+├── scripts/             Herramientas (normalizar datos de Firestore)
+├── firestore.rules      Reglas de seguridad de Firestore
+├── docs/                Arquitectura y diagramas
+├── note/                Requisitos y notas del proyecto
+└── backend-postgres/    Backend alternativo en PostgreSQL (archivado, ver su README)
+```
+
+## Cómo ejecutarlo
+
+Requisitos: Node.js 20 o superior y **pnpm** (`npm install -g pnpm`).
+
+```bash
+pnpm install
+```
+
+```bash
+pnpm dev
+```
+
+Abre la dirección que muestra la consola (normalmente `http://localhost:5173`).
+
+Otros comandos:
+
+| Comando | Qué hace |
+| --- | --- |
+| `pnpm build` | Compila para producción en `dist/` |
+| `pnpm preview` | Sirve la versión compilada |
+| `pnpm lint` | Revisa el código con ESLint |
+| `pnpm electron:dev` | Abre la app de escritorio (requiere `.env` con `VITE_ENV`) |
+| `pnpm normalizar-datos` | Revisa el formato de los datos en Firestore (ver abajo) |
+
+## Datos en Firestore
+
+El formato oficial está documentado en `src/utils/formatos.js`:
+
+- `lineas/{id}`: `nombre`, `tarifaDia`, `tarifaNoche`, `color_ida`, `color_vuelta`, `ruta_ida` y `ruta_vuelta` como listas de `{ lat, lng }`.
+- `paraderos/{id}`: `nombre`, `direccion`, `imagen` (URL) y `coordenadas` (GeoPoint).
+
+Firestore no permite listas dentro de listas, por eso cada punto de la ruta es un objeto `{ lat, lng }`.
+
+La app también lee los formatos antiguos (rutas guardadas como texto). Para convertir los datos existentes al formato oficial:
+
+```bash
+pnpm normalizar-datos
+```
+
+Eso solo muestra los cambios. Para aplicarlos, con una cuenta administradora y después de exportar un respaldo desde la consola de Firebase:
+
+```bash
+ADMIN_EMAIL=tu@correo.cl ADMIN_PASSWORD=tu-clave pnpm normalizar-datos --aplicar
+```
+
+## Seguridad
+
+La configuración de Firebase en `src/config/firebase.js` es pública por diseño: toda app web de Firebase la expone. Lo que protege los datos son las **reglas de Firestore**.
+
+1. En la consola de Firebase, abre **Authentication** y copia el **UID** de cada administrador.
+2. En **Firestore Database**, crea la colección `admins` con un documento por administrador. El ID del documento es su UID; el contenido puede ser solo `{ nombre: "..." }`.
+3. En **Firestore Database → Reglas**, pega el contenido de `firestore.rules` y presiona **Publicar**.
+
+Así cualquiera puede ver las líneas, pero solo los administradores pueden modificarlas.

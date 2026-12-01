@@ -1,0 +1,43 @@
+{
+    "navbar": {
+        "inputSearch": "Buscar un lugar en Arica",
+        "cambiarTema": "Cambiar tema",
+        "cambiarIdioma": "Cambiar idioma"
+    },
+    "comun": {
+        "ida": "Ida",
+        "vuelta": "Vuelta",
+        "linea": "Línea",
+        "sinRecorrido": "Recorrido aún no disponible"
+    },
+    "tarifa": {
+        "diurna": "Diurna",
+        "nocturna": "Nocturna",
+        "ahora": "Tarifa ahora"
+    },
+    "sidebar": {
+        "lineas": "Líneas",
+        "favoritos": "Favoritos",
+        "sinFavoritos": "Aún no tienes paraderos guardados."
+    },
+    "radar": {
+        "tuUbicacion": "Tu ubicación",
+        "sinCercanas": "No se encontraron colectivos a menos de {{metros}} metros.",
+        "cercanas": "Colectivos que pasan cerca",
+        "usarComoOrigen": "Salir desde aquí",
+        "origenFijado": "Punto de partida"
+    },
+    "viaje": {
+        "titulo": "Cómo llegar",
+        "sinOpciones": "No hay colectivos directos entre tu punto de partida y este destino.",
+        "consejoOrigen": "Activa tu ubicación o elige un punto de partida para ver qué colectivo tomar.",
+        "toma": "Toma la {{linea}} ({{sentido}})",
+        "caminaHasta": "Camina {{distancia}} hasta la ruta",
+        "viaja": "Viaja {{distancia}}",
+        "caminaDesde": "Bájate y camina {{distancia}}",
+        "mejorOpcion": "Mejor opción",
+        "verEnMapa": "Ver en el mapa",
+        "subida": "Súbete aquí",
+        "bajada": "Bájate aquí"
+    }
+}
