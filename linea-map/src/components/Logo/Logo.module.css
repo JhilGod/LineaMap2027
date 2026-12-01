@@ -1,0 +1,11 @@
+.logo {
+    display: flex;
+    flex-direction: row;
+    gap: .45rem;
+    align-items: center;
+    user-select: none;
+}
+
+.color {
+    color: #2563eb;
+}

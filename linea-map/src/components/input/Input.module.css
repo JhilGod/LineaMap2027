@@ -1,0 +1,24 @@
+.input {
+    display: flex;
+    flex: 1;
+    padding: 5px;
+    border: none;
+    background-color: var(--input-bg, var(--primary-bg, white));
+    outline: 0;
+}
+
+.svg {
+    aspect-ratio: 1 / 1;
+    height: 10px;
+}
+
+.contain {
+    display: flex;
+    width: fit-content;
+    height: fit-content;
+    border-color: var(--input-border-color, transparent);
+    background-color: white;
+    border-radius: 10px;
+    padding: 5px;
+    gap: 5px;
+}

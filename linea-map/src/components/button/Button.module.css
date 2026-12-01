@@ -1,0 +1,207 @@
+.button {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    border:none;
+    cursor:pointer;
+    user-select:none;
+    transition:
+        transform .2s ease,
+        background .2s ease,
+        box-shadow .2s ease,
+        opacity .2s ease;
+}
+
+
+/* ======================
+        BUTTON SIZE
+====================== */
+
+.button-size-small {
+    height:32px;
+    padding:0 12px;
+}
+.button-size-medium {
+    height:42px;
+    padding:0 18px;
+}
+.button-size-large {
+    height:54px;
+    padding:0 26px;
+}
+.button-size-auto {
+    height:auto;
+}
+
+
+/* ======================
+        BUTTON TYPE
+====================== */
+.button-type-primary {
+    background:#2563eb;
+    color:white;
+}
+
+.button-type-secondary {
+    background:#e5e7eb;
+    color:#111;
+}
+
+.button-type-success {
+    background:#16a34a;
+    color:white;
+}
+
+.button-type-warning {
+    background:#f59e0b;
+    color:white;
+}
+.button-type-danger {
+    background:#dc2626;
+    color:white;
+}
+.button-type-outline {
+    background:transparent;
+}
+.button-type-ghost {
+    background:transparent;
+}
+
+
+/* ======================
+        BUTTON RADIUS
+====================== */
+
+.button-radius-none {
+    border-radius:0;
+}
+.button-radius-small {
+    border-radius:6px;
+}
+.button-radius-medium {
+    border-radius:12px;
+}
+.button-radius-large {
+    border-radius:18px;
+}
+.button-radius-round {
+    border-radius:50%;
+}
+.button-radius-pill {
+    border-radius:999px;
+}
+
+
+/* ======================
+        BUTTON ANIMATION
+====================== */
+
+.button-animation-scale:hover {
+    transform:scale(1.05);
+}
+.button-animation-elevate:hover {
+    transform:translateY(-3px);
+    box-shadow:
+        0 8px 20px rgb(0 0 0 / 15%);
+}
+.button-animation-press:active {
+    transform:scale(.95);
+}
+.button-animation-shake:hover {
+    animation:shake .3s;
+}
+
+@keyframes shake {
+    25% {
+        transform:translateX(-3px);
+    }
+    75% {
+        transform:translateX(3px);
+    }
+}
+
+
+/* ======================
+        BUTTON STATE
+====================== */
+
+.button-state-disabled {
+    opacity:.5;
+    cursor:not-allowed;
+}
+.button-state-loading {
+    cursor:wait;
+}
+
+
+/* ======================
+        SVG
+====================== */
+
+.icon {
+    flex-shrink:0;
+    aspect-ratio:1;
+}
+.icon-size-auto {
+    height:60%;
+    width:auto;
+}
+.icon-size-small {
+    width:16px;
+    height:16px;
+}
+.icon-size-medium {
+    width:20px;
+    height:20px;
+}
+.icon-size-large {
+    width:28px;
+    height:28px;
+}
+
+
+/* SVG ANIMATION */
+
+.icon-animation-scale:hover {
+    transform:scale(1.15);
+}
+.icon-animation-rotate:hover {
+    transform:rotate(15deg);
+}
+.icon-animation-slide:hover {
+    transform:translateX(5px);
+}
+
+
+/* ======================
+        TEXT
+====================== */
+
+.text-size-auto {
+    font-size:inherit;
+}
+.text-size-small {
+    font-size:.8rem;
+}
+.text-size-medium {
+    font-size:1rem;
+}
+.text-size-large {
+    font-size:1.25rem;
+}
+.text-size-giant {
+    font-size:1.7rem;
+}
+.text-type-normal {
+    font-weight:400;
+}
+.text-type-bold {
+    font-weight:700;
+}
+.text-type-light {
+    font-weight:300;
+}
+.text-type-italic {
+    font-style:italic;
+}

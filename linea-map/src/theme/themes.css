@@ -1,0 +1,32 @@
+/* src/theme/themes.css */
+
+:root {
+  --background: #ffffff;
+  --text: #111111;
+  --primary: #2563eb;
+  --card: #f3f4f6;
+  --muted: #888888;
+}
+
+/* =========================================
+   TEMA OSCURO (NUEVO)
+   ========================================= */
+body.dark-theme {
+  --background: #202124;
+  --text: #e8eaed;
+  --primary: #3b82f6; /* Un azul un poco más claro para que resalte en fondo oscuro */
+  --card: rgba(48, 49, 52, 0.95);
+  --muted: #9aa0a6;
+}
+
+/* Oscurecer el mapa de Leaflet invirtiendo sus colores */
+body.dark-theme .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
+}
+
+/* Ajustes para los Popups de Leaflet en modo oscuro */
+body.dark-theme .leaflet-popup-content-wrapper,
+body.dark-theme .leaflet-popup-tip {
+  background-color: var(--card);
+  color: var(--text);
+}

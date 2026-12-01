@@ -1,0 +1,61 @@
+.container {
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+
+/* tamaño uniforme */
+
+.container button {
+    width:34px;
+    height:34px;
+    padding:0;
+    border-radius:50%;
+    color:#475569;
+    transition:
+        transform .2s ease,
+        background .2s ease,
+        color .2s ease,
+        box-shadow .2s ease;
+}
+
+.container button:hover {
+    box-shadow:
+        0 3px 10px rgba(0,0,0,.08);
+    backdrop-filter:
+        blur(10px);
+}
+
+
+/* mover */
+
+.move { -webkit-app-region: drag; }
+.move:hover {
+    background:#e0f2fe;
+    color:#0284c7;
+}
+
+
+/* minimizar */
+
+.minimize:hover {
+    background:#fef3c7;
+    color:#d97706;
+}
+
+
+/* maximizar */
+
+.maximize:hover {
+    background:#dcfce7;
+    color:#16a34a;
+}
+
+
+/* cerrar */
+
+.close:hover {
+    background:#fee2e2;
+    color:#dc2626;
+}

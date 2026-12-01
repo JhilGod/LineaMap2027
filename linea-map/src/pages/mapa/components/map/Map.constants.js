@@ -1,0 +1,6 @@
+// src/pages/mapa/components/map/Map.constants.js
+
+export const MAP_CONSTANTS = {
+    ZOOM_BUSQUEDA: 16,
+    DURACION_ANIMACION: 1.5
+};

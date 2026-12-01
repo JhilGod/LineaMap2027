@@ -1,0 +1,86 @@
+/* Contenedor principal del input */
+.dropdownWrapper {
+    position: relative;
+    display: flex;
+    flex: 1;
+}
+
+.contain {
+    display: flex;
+    align-items: center;
+    height: 44px;
+    width: 100%;
+    padding: 5px 15px;
+    gap: 8px;
+    background-color: var(--background, #ffffff);
+    border-radius: 999px;
+    transition: transform 0.5s ease;
+    box-shadow: 0 3px 10px rgb(0 0 0 / 12%);
+}
+
+.contain:hover {
+    transform: scale(1.02);
+}
+
+.input {
+    display: flex;
+    flex: 1;
+    height: 32px;
+    padding: 0 10px;
+    border: none;
+    outline: none;
+    background-color: transparent;
+    font-size: 1rem;
+    font-family: inherit;
+    color: var(--text, #111111);
+}
+
+.input:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+/* =========================================
+   Lista Flotante de Sugerencias (Autocompletado)
+   ========================================= */
+.dropdown {
+    position: absolute;
+    top: 110%;
+    left: 0;
+    right: 0;
+    background-color: var(--background, #ffffff);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    list-style: none;
+    padding: 8px 0;
+    margin: 0;
+    z-index: 1000;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.dropdownItem {
+    padding: 12px 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--card, #f3f4f6);
+    font-size: 14px;
+    color: var(--text, #111111);
+    transition: background-color 0.2s ease;
+}
+
+.dropdownItem:last-child {
+    border-bottom: none;
+}
+
+.dropdownItem:hover {
+    background-color: var(--card, #f3f4f6);
+}
+
+.itemText {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}

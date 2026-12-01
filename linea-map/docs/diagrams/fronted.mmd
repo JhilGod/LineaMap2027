@@ -1,0 +1,20 @@
+flowchart LR
+    subgraph FE["Frontend / Usuario"]
+        U["Configuración usuario"]
+        B["Búsqueda"]
+        C["Contenido recibido"]
+        V["Visualización"]
+        M["Mapa"]
+        A["Algoritmos"]
+    end
+
+    S["Servidor<br/>(contenido y búsqueda)"]
+
+    U -->|parámetros| S
+    B -->|consulta| S
+    S -->|respuesta según configuración| C
+
+    C --> V
+    C --> M
+    M --> A
+    V --> A

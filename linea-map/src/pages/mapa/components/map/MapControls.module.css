@@ -1,0 +1,11 @@
+/* src/pages/mapa/components/map/MapControls.module.css */
+
+.controls-container {
+    position: absolute;
+    bottom: 30px;
+    right: 20px;
+    z-index: 1000; /* Obligatorio en Leaflet para sobreponer elementos al lienzo */
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}

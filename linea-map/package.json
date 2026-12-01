@@ -1,0 +1,50 @@
+{
+  "name": "linea-map",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "main": "electron/App.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "electron": "electron .",
+    "electron:dev": "dotenv -e .env -- nodemon --exec electron ."
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.5.0",
+    "@capacitor/core": "^8.5.0",
+    "@turf/turf": "^7.4.0",
+    "clsx": "^2.1.1",
+    "firebase": "^12.17.1",
+    "i18next": "^26.3.6",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^1.28.0",
+    "rbush": "^4.0.1",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "react-i18next": "^17.0.11",
+    "react-leaflet": "^5.0.0",
+    "react-router-dom": "^7.18.2"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.7",
+    "@capacitor/cli": "^8.5.0",
+    "@eslint/js": "^10.0.1",
+    "@rolldown/plugin-babel": "^0.2.3",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.4",
+    "babel-plugin-react-compiler": "^1.0.0",
+    "dotenv": "^17.4.2",
+    "dotenv-cli": "^11.0.0",
+    "electron": "^43.2.0",
+    "eslint": "^10.8.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.3",
+    "globals": "^17.7.0",
+    "nodemon": "^3.1.14",
+    "vite": "^8.2.0"
+  }
+}
