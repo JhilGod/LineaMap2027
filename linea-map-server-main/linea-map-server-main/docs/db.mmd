@@ -1,0 +1,45 @@
+erDiagram
+
+    CITY ||--o{ STREET : has
+    CITY ||--o{ LINE : has
+    CARRIER ||--o{ LINE : operates
+    COMPANY ||--o{ CARRIER : owns
+
+    CITY {
+        uuid id PK
+        string name
+        string bounds
+        boolean streets_processed
+    }
+
+    STREET {
+        uuid id PK
+        uuid city_id FK
+        string name
+        string geometry
+    }
+
+    LINE {
+        uuid id PK
+        uuid city_id FK
+        uuid carrier_id FK
+        string route
+    }
+
+    CARRIER {
+        uuid id PK
+        uuid company_id FK
+        string name
+        decimal base_cost
+        string base_cost_type
+        string contact
+        string contact_type
+    }
+
+    COMPANY {
+        uuid id PK
+        string name
+        string address
+        string phone
+        string email
+    }

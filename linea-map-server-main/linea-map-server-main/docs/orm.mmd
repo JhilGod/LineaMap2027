@@ -1,0 +1,29 @@
+graph TD
+    subgraph Presentacion
+        Controllers["Controllers / Routes"]
+    end
+
+    subgraph Aplicacion
+        UseCases["Use Cases"]
+    end
+
+    subgraph Dominio
+        Entities["Entities (User, City)"]
+        RepoInterfaces["Repository Interfaces"]
+    end
+
+    subgraph Infraestructura
+        RepoImpl["Repository Implementations"]
+        BaseRepo["BaseRepository (ORM)"]
+        Dialect["SqlDialect (Motor SQL)"]
+        Adapter["DatabaseAdapter (Conexion)"]
+        Pool["pg Pool / SQLite connection"]
+    end
+
+    Controllers --> UseCases
+    UseCases --> RepoInterfaces
+    RepoInterfaces --> RepoImpl
+    RepoImpl --> BaseRepo
+    BaseRepo --> Dialect
+    BaseRepo --> Adapter
+    Adapter --> Pool

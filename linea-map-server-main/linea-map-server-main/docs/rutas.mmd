@@ -1,0 +1,14 @@
+flowchart TD 
+    A["Rutas"]
+    B["City/ </br> en marca la ciudad "]
+    C["Info/ </br> informacion global"]
+    A --> B
+    A --> C
+
+    A --> D
+    C --> E
+    D["transportistas"]
+    E["update.json </br> version de aplicacion"]
+
+    B --> I
+    I["'Ciudad' <br> +Mapa -- restricciones, lineas etc <br> + List lista id transportistas"]
