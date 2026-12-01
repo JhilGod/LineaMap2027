@@ -8,20 +8,9 @@
 // antes que el punto donde te bajas. Así no se recomienda tomar un colectivo
 // que va en la dirección contraria.
 //
-// Las distancias se calculan con una proyección plana local, que a escala de
-// una ciudad tiene un error menor a 1%.
+// Las distancias se calculan con utils/geo.js (proyección plana local).
 
-const METROS_POR_GRADO_LAT = 110_540;
-const METROS_POR_GRADO_LNG_ECUADOR = 111_320;
-
-/** Crea una función que convierte [lat, lng] a metros {x, y} cerca de latRef. */
-const crearProyeccion = (latRef) => {
-    const cos = Math.cos((latRef * Math.PI) / 180);
-    return ([lat, lng]) => ({
-        x: lng * METROS_POR_GRADO_LNG_ECUADOR * cos,
-        y: lat * METROS_POR_GRADO_LAT,
-    });
-};
+import { crearProyeccion, proyectarEnSegmento } from "./geo.js";
 
 /**
  * Recorre una ruta y devuelve todos los lugares donde pasa a menos de
@@ -37,18 +26,8 @@ const pasosCercanos = (rutaXY, ruta, puntoXY, radio) => {
     for (let i = 0; i < rutaXY.length - 1; i++) {
         const a = rutaXY[i];
         const b = rutaXY[i + 1];
-        const dx = b.x - a.x;
-        const dy = b.y - a.y;
-        const largo2 = dx * dx + dy * dy;
-        const largo = Math.sqrt(largo2);
-
-        // Proyección del punto sobre el tramo, limitada a [0, 1]
-        let t = largo2 === 0 ? 0 : ((puntoXY.x - a.x) * dx + (puntoXY.y - a.y) * dy) / largo2;
-        t = Math.max(0, Math.min(1, t));
-
-        const px = a.x + t * dx;
-        const py = a.y + t * dy;
-        const caminar = Math.hypot(puntoXY.x - px, puntoXY.y - py);
+        const largo = Math.hypot(b.x - a.x, b.y - a.y);
+        const { t, distancia: caminar } = proyectarEnSegmento(puntoXY, a, b);
 
         if (caminar <= radio) {
             const [lat1, lng1] = ruta[i];

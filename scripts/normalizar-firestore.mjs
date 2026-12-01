@@ -14,7 +14,8 @@
 
 import { collection, getDocs, doc, writeBatch, GeoPoint } from "firebase/firestore";
 import { signInWithEmailAndPassword } from "firebase/auth";
-import { db, auth } from "../src/config/firebase.js";
+import { db } from "../src/config/firestore.js";
+import { auth } from "../src/config/auth.js";
 import { planificarNormalizacion } from "../src/utils/normalizacion.js";
 
 const APLICAR = process.argv.includes("--aplicar");

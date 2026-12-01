@@ -3,51 +3,62 @@
 .container {
     position: fixed;
     inset: 0;
-    z-index: 10;
+    z-index: 30;
     display: flex;
     background: rgba(15, 23, 42, .35);
-    backdrop-filter: blur(6px);
+    backdrop-filter: blur(4px);
     animation: fadeIn .25s ease;
 }
 
 .sidebar {
     width: 360px;
+    max-width: 88vw;
     height: 100%;
-    padding: 24px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
     background: var(--background);
     color: var(--text);
-    backdrop-filter: blur(20px);
     border-radius: 0 24px 24px 0;
     box-shadow: 12px 0 40px rgba(0, 0, 0, .15);
     animation: slideIn .3s cubic-bezier(.4, 0, .2, 1);
 }
 
+.cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
 .content {
     flex: 1;
-    overflow: auto;
+    overflow-y: auto;
+    margin: 0 -6px;
+    padding: 0 6px 12px;
 }
 
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes slideIn { from { transform: translateX(-100%); } to { transform: translateX(0); } }
 
-/* TABS */
+/* ---------- Pestañas ---------- */
+
 .sidebar-tabs {
     display: flex;
     border-bottom: 1px solid var(--card);
-    margin-bottom: 20px;
 }
 
 .tab-btn {
     flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
     padding: 12px;
-    border: none;
-    background: transparent;
-    cursor: pointer;
-    font-family: inherit;
     font-weight: 600;
     color: var(--muted);
     border-bottom: 3px solid transparent;
-    transition: all 0.3s ease;
+    transition: color 0.2s ease, border-color 0.2s ease;
 }
 
 .active-tab {
@@ -55,39 +66,104 @@
     border-bottom-color: var(--primary);
 }
 
-/* CARDS */
+.contador {
+    min-width: 20px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--card);
+    font-size: 11px;
+    color: var(--text);
+}
+
+/* ---------- Buscador de líneas ---------- */
+
+.buscador {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--muted);
+}
+
+.buscador input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text);
+    font-size: 14px;
+}
+
+/* ---------- Tarjetas ---------- */
+
 .line-control-card {
     background: var(--card);
-    border: 1px solid var(--card);
-    border-radius: 12px;
-    padding: 15px;
-    margin-bottom: 15px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    border-radius: 14px;
+    padding: 12px 14px 6px;
+    margin-bottom: 10px;
 }
 
 .clickable-card {
     cursor: pointer;
+    padding-bottom: 12px;
+    transition: filter 0.15s ease;
 }
+
+.clickable-card:hover { filter: brightness(0.97); }
 
 .line-control-header {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
     gap: 8px;
     margin-bottom: 10px;
-    font-weight: 600;
-    color: var(--text);
 }
+
+.linea-chip {
+    max-width: 200px;
+    padding: 3px 10px;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-shadow: 0 1px 1px rgb(0 0 0 / 25%);
+}
+
+.tarifa {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.tarifa small {
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--muted);
+}
+
+/* ---------- Favoritos ---------- */
 
 .fav-card-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 10px;
 }
 
 .fav-title-box {
     display: flex;
     flex-direction: column;
+    min-width: 0;
 }
 
 .fav-title {
@@ -102,70 +178,18 @@
 .fav-address {
     font-size: 12px;
     color: var(--muted);
-    display: block;
     margin-top: 4px;
 }
 
 .star-button {
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: 0;
+    flex-shrink: 0;
+    padding: 4px;
+    border-radius: 50%;
 }
 
 .empty-message {
     text-align: center;
     color: var(--muted);
     margin-top: 20px;
-}
-
-.divider {
-    border: 0;
-    border-top: 1px dashed var(--muted);
-    margin: 10px 0;
-}
-
-/* TOGGLES REUTILIZADOS Y MEJORADOS (Trazo aplicado) */
-.toggle-row { 
-    display: flex; justify-content: space-between; align-items: center; margin-top: 12px; 
-}
-.toggle-label { 
-    display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text); font-weight: 600;
-}
-.color-dot { 
-    width: 10px; height: 10px; border-radius: 50%; 
-}
-
-/* Switch con Trazo Negro/Gris */
-.switch { 
-    position: relative; display: inline-block; width: 36px; height: 20px; 
-}
-.switch input { 
-    opacity: 0; width: 0; height: 0; 
-}
-
-.slider { 
-    position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; 
-    background-color: var(--background); /* Fondo interior */
-    border: 2px solid var(--muted, #888888); /* El borde oscuro que le da estructura */
-    transition: .4s; border-radius: 24px; 
-}
-
-.slider:before { 
-    position: absolute; content: ""; height: 12px; width: 12px; 
-    left: 2px; bottom: 2px; 
-    background-color: var(--muted, #888888); /* Círculo interior */
-    transition: .4s; border-radius: 50%; 
-}
-
-/* Estado Encendido */
-.switch input:checked + .slider { 
-    background-color: var(--primary); 
-    border-color: var(--primary); 
-}
-
-.switch input:checked + .slider:before { 
-    transform: translateX(16px); 
-    background-color: white; /* Círculo blanco al encender */
-    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    font-size: 14px;
 }

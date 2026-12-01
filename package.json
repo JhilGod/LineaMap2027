@@ -16,13 +16,11 @@
   "dependencies": {
     "@capacitor/android": "^8.5.0",
     "@capacitor/core": "^8.5.0",
-    "@turf/turf": "^7.4.0",
     "clsx": "^2.1.1",
     "firebase": "^12.17.1",
     "i18next": "^26.3.6",
     "leaflet": "^1.9.4",
     "lucide-react": "^1.28.0",
-    "rbush": "^4.0.1",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "react-i18next": "^17.0.11",

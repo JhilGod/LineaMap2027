@@ -2,7 +2,7 @@
 
 import { useNavigate, NavLink, Outlet } from "react-router-dom";
 import { signOut } from "firebase/auth";
-import { auth } from "../../config/firebase";
+import { auth } from "../../config/auth";
 import { Car, MapPin, LogOut, Wrench } from "lucide-react";
 import styles from "./AdminView.module.css";
 import Logo from "../../components/Logo/Logo";

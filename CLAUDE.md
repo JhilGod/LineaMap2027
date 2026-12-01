@@ -13,6 +13,8 @@ App de colectivos de Arica (React + Vite + Leaflet + Firebase). Detalles en `REA
 
 ## Datos
 
+- Firebase está dividido por servicio para que la vista pública cargue poco: `config/firebase.js` (app), `config/firestore.js` (Firestore completo, admin y scripts), `config/auth.js`, `config/storage.js`. La vista pública lee con Firestore "lite" en `services/datos.js`. No importar Auth, Storage ni Firestore completo desde `src/pages/mapa`.
+- No usar `react-dom/server`: para íconos en marcadores de Leaflet usar `src/utils/iconos.js`.
 - Firestore es la única fuente de datos. El formato oficial y los convertidores están en `src/utils/formatos.js`. Toda lectura de Firestore en la vista pública pasa por `src/services/datos.js`.
 - Firestore no acepta listas anidadas: las rutas se guardan como `[{ lat, lng }]` y en la app se usan como `[[lat, lng]]`.
 - No escribir en Firestore de producción sin autorización explícita. `pnpm normalizar-datos` sin `--aplicar` es solo lectura.

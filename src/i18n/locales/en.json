@@ -2,7 +2,9 @@
     "navbar": {
         "inputSearch": "Search a place in Arica",
         "cambiarTema": "Toggle theme",
-        "cambiarIdioma": "Change language"
+        "cambiarIdioma": "Change language",
+        "menu": "Open menu",
+        "buscar": "Search"
     },
     "comun": {
         "ida": "Outbound",
@@ -18,7 +20,10 @@
     "sidebar": {
         "lineas": "Lines",
         "favoritos": "Favorites",
-        "sinFavoritos": "You have no saved stops yet."
+        "sinFavoritos": "You have no saved stops yet.",
+        "buscarLinea": "Search line",
+        "sinResultados": "No lines with that name.",
+        "cerrar": "Close menu"
     },
     "radar": {
         "tuUbicacion": "Your location",
@@ -38,6 +43,32 @@
         "mejorOpcion": "Best option",
         "verEnMapa": "Show on map",
         "subida": "Get on here",
-        "bajada": "Get off here"
+        "bajada": "Get off here",
+        "elegirOrigen": "Choose a starting point",
+        "elegirDestino": "Search a place or long-press the map",
+        "usarMiUbicacion": "Use my location",
+        "intercambiar": "Swap start and destination",
+        "cerrar": "Close",
+        "desde": "From",
+        "hasta": "To",
+        "opciones_one": "{{count}} option",
+        "opciones_other": "{{count}} options",
+        "expandir": "Show details",
+        "contraer": "Hide details",
+        "irHastaAqui": "Go here",
+        "puntoEnMapa": "Point on the map",
+        "errorGps": "Couldn't get your location. Check the location permission.",
+        "buscandoGps": "Finding your location...",
+        "consejoMapa": "You can also long-press the map to choose a point."
+    },
+    "controles": {
+        "acercar": "Zoom in",
+        "alejar": "Zoom out",
+        "miUbicacion": "My location"
+    },
+    "paradero": {
+        "guardarFavorito": "Save to favorites",
+        "quitarFavorito": "Remove from favorites",
+        "lineasQuePasan": "Lines that stop here"
     }
 }

@@ -7,12 +7,13 @@ Funciona en el navegador, como app de escritorio (Electron) y como app Android (
 ## Funcionalidades
 
 - **Mapa de líneas**: recorrido de ida y vuelta de cada línea, con colores y animación de sentido.
-- **Cómo llegar**: con tu ubicación (GPS) o un punto de partida elegido ("Salir desde aquí") y un destino buscado, muestra las líneas directas ordenadas por conveniencia:
+- **Cómo llegar**: con tu ubicación (GPS), un lugar buscado, un paradero o un punto del mapa (mantener presionado o clic derecho → "Salir desde aquí" / "Ir hasta aquí"), muestra las líneas directas ordenadas por conveniencia en un panel lateral (computador) o inferior (celular):
   - respeta el sentido del recorrido (no recomienda un colectivo que va hacia el otro lado);
   - indica cuánto caminar hasta la ruta, cuánto viajar y cuánto caminar al bajar;
   - marca en el mapa dónde subir y dónde bajar.
 - **Tarifa según la hora**: muestra si corresponde la tarifa diurna o la nocturna (ver `src/utils/tarifa.js`).
 - **Paraderos** con foto, dirección, líneas que pasan y favoritos.
+- **Menú lateral** con buscador de líneas y tarifa actual de cada una.
 - **Español / inglés**: según el idioma del dispositivo, con botón para cambiar.
 - **Tema claro / oscuro**.
 - **Panel de administración** (`/login` → `/admin`):

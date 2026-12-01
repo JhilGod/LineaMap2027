@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { doc, getDoc, addDoc, updateDoc, collection } from "firebase/firestore";
-import { db } from "../../../config/firebase";
+import { db } from "../../../config/firestore";
 import { ArrowLeft, Save, FileText, MapPin } from "lucide-react"; // ÍCONOS EN LUGAR DE EMOJIS
 import clsx from "clsx";
 import styles from "./AdminLineasForm.module.css";

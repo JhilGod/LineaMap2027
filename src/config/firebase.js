@@ -1,9 +1,15 @@
 // src/config/firebase.js
+//
+// Inicialización de Firebase (solo la app). Cada servicio está en su archivo
+// para que la vista pública descargue únicamente lo que usa:
+//   - config/firestore.js: Firestore completo (panel de administración, scripts)
+//   - config/auth.js, config/storage.js: login y fotos (panel de administración)
+//   - services/datos.js usa Firestore "lite", mucho más liviano, para leer datos.
+//
+// Esta configuración es pública por diseño: lo que protege los datos son las
+// reglas de firestore.rules y storage.rules.
 
 import { initializeApp } from "firebase/app";
-import { getFirestore } from "firebase/firestore";
-import { getAuth } from "firebase/auth";
-import { getStorage } from "firebase/storage";
 
 const firebaseConfig = {
     apiKey: "AIzaSyDaourUoy1CgLslN9UxO-9DyTz3IjhRVpI",
@@ -15,8 +21,4 @@ const firebaseConfig = {
     measurementId: "G-LD6E7P550C"
 };
 
-const app = initializeApp(firebaseConfig);
-
-export const db = getFirestore(app);
-export const auth = getAuth(app);
-export const storage = getStorage(app);
+export const app = initializeApp(firebaseConfig);

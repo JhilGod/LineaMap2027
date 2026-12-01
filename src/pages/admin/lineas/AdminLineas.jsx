@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { collection, onSnapshot, deleteDoc, doc } from "firebase/firestore";
-import { db } from "../../../config/firebase";
+import { db } from "../../../config/firestore";
 import { Plus, Edit, Trash2 } from "lucide-react";
 import styles from "./AdminLineas.module.css";
 import Button from "../../../components/button/Button";

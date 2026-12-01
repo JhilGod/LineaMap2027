@@ -2,7 +2,9 @@
     "navbar": {
         "inputSearch": "Buscar un lugar en Arica",
         "cambiarTema": "Cambiar tema",
-        "cambiarIdioma": "Cambiar idioma"
+        "cambiarIdioma": "Cambiar idioma",
+        "menu": "Abrir menú",
+        "buscar": "Buscar"
     },
     "comun": {
         "ida": "Ida",
@@ -18,7 +20,10 @@
     "sidebar": {
         "lineas": "Líneas",
         "favoritos": "Favoritos",
-        "sinFavoritos": "Aún no tienes paraderos guardados."
+        "sinFavoritos": "Aún no tienes paraderos guardados.",
+        "buscarLinea": "Buscar línea",
+        "sinResultados": "No hay líneas con ese nombre.",
+        "cerrar": "Cerrar menú"
     },
     "radar": {
         "tuUbicacion": "Tu ubicación",
@@ -38,6 +43,32 @@
         "mejorOpcion": "Mejor opción",
         "verEnMapa": "Ver en el mapa",
         "subida": "Súbete aquí",
-        "bajada": "Bájate aquí"
+        "bajada": "Bájate aquí",
+        "elegirOrigen": "Elige un punto de partida",
+        "elegirDestino": "Busca un lugar o mantén presionado el mapa",
+        "usarMiUbicacion": "Usar mi ubicación",
+        "intercambiar": "Intercambiar origen y destino",
+        "cerrar": "Cerrar",
+        "desde": "Desde",
+        "hasta": "Hasta",
+        "opciones_one": "{{count}} opción",
+        "opciones_other": "{{count}} opciones",
+        "expandir": "Mostrar detalles",
+        "contraer": "Ocultar detalles",
+        "irHastaAqui": "Ir hasta aquí",
+        "puntoEnMapa": "Punto en el mapa",
+        "errorGps": "No se pudo obtener tu ubicación. Revisa el permiso de ubicación.",
+        "buscandoGps": "Buscando tu ubicación...",
+        "consejoMapa": "También puedes mantener presionado el mapa para elegir un punto."
+    },
+    "controles": {
+        "acercar": "Acercar",
+        "alejar": "Alejar",
+        "miUbicacion": "Mi ubicación"
+    },
+    "paradero": {
+        "guardarFavorito": "Guardar en favoritos",
+        "quitarFavorito": "Quitar de favoritos",
+        "lineasQuePasan": "Líneas que pasan"
     }
 }

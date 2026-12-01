@@ -22,7 +22,10 @@ import {
  * @backend-dev Barra de navegación
  * Contiene el logo, buscador, cambio de tema y controles de ventana (Electron).
  */
-const Navbar = ({ onClickMenu, setUbicacionBuscada, className }) => {
+const Navbar = ({ onClickMenu, setUbicacionBuscada, destino, className }) => {
+    // El buscador muestra el nombre del destino actual; al cambiar el destino
+    // desde otro lugar (mapa, paradero, favorito) se reinicia con el nuevo nombre.
+    const nombreDestino = destino?.nombre ? destino.nombre.split(",")[0] : "";
     const platform = useMemo(() => getPlatform(), []);
     const { t, i18n } = useTranslation();
     const cambiarIdioma = () => i18n.changeLanguage(i18n.language === "es" ? "en" : "es");
@@ -47,18 +50,20 @@ const Navbar = ({ onClickMenu, setUbicacionBuscada, className }) => {
         <div className={clsx(className, styles.container)}>
             {/*logo*/}
             <div className={styles.expand}>
-                <span className={styles.box}>
+                <span className={clsx(styles.box, styles["logo-box"])}>
                     <Logo />
                 </span>
                 {/*buscador*/}
-                <InputSearch 
-                    onClickMenu={onClickMenu} 
-                    setUbicacionBuscada={setUbicacionBuscada} 
+                <InputSearch
+                    key={nombreDestino}
+                    textoInicial={nombreDestino}
+                    onClickMenu={onClickMenu}
+                    setUbicacionBuscada={setUbicacionBuscada}
                 />
             </div>
 
             {/* Botón de Tema (Integrado dentro de tu estilo 'box' original) */}
-            <span className={styles.box} style={{ padding: "0 10px" }}>
+            <span className={clsx(styles.box, styles["box-acciones"])}>
                 <Button 
                     onClick={() => setIsDarkMode(!isDarkMode)}
                     svgLucide={isDarkMode ? Sun : Moon}

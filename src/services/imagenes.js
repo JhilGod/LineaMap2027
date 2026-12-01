@@ -5,7 +5,7 @@
 // cargue rápido en celulares y no gaste espacio de más.
 
 import { ref, uploadBytes, getDownloadURL, deleteObject } from "firebase/storage";
-import { storage } from "../config/firebase";
+import { storage } from "../config/storage";
 
 /** Lado más largo, en píxeles, de la foto guardada. */
 const LADO_MAXIMO = 1280;

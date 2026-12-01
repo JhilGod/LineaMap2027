@@ -6,11 +6,11 @@ import { doc, getDoc, addDoc, updateDoc, collection, GeoPoint } from "firebase/f
 import { parseCoordenadasParadero } from "../../../utils/formatos";
 import { subirFotoParadero, borrarFotoParadero } from "../../../services/imagenes";
 import FotoParadero from "./FotoParadero";
-import { db } from "../../../config/firebase";
-import { ArrowLeft, Save, MapPin, Plus, Minus, LocateFixed } from "lucide-react";
+import { db } from "../../../config/firestore";
+import { ArrowLeft, Save, Plus, Minus, LocateFixed } from "lucide-react";
 import { MapContainer, TileLayer, Marker, useMap, useMapEvents } from "react-leaflet";
 import L from "leaflet";
-import { renderToString } from "react-dom/server";
+import { ICONOS, svgIcono } from "../../../utils/iconos";
 import styles from "./AdminParaderosForm.module.css";
 import Button from "../../../components/button/Button";
 import Input from "../../../components/input/Input";
@@ -135,11 +135,7 @@ const AdminParaderosForm = () => {
     };
 
     // Diseño arquitectónico del marcador
-    const markerIconHtml = renderToString(
-        <div style={{ backgroundColor: 'var(--card)', border: '2px solid var(--primary)', borderRadius: '8px', padding: '4px', display: 'flex', color: 'var(--primary)', boxShadow: '0 4px 8px rgba(0,0,0,0.3)' }}>
-            <MapPin size={20} strokeWidth={2.5} />
-        </div>
-    );
+    const markerIconHtml = `<div style="background-color: var(--card); border: 2px solid var(--primary); border-radius: 8px; padding: 4px; display: flex; color: var(--primary); box-shadow: 0 4px 8px rgba(0,0,0,0.3)">${svgIcono(ICONOS.mapPin, { size: 20, strokeWidth: 2.5 })}</div>`;
     const markerIcon = L.divIcon({ html: markerIconHtml, className: '', iconSize: [36, 36], iconAnchor: [18, 18] });
 
     return (

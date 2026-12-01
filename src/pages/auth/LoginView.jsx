@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { signInWithEmailAndPassword } from "firebase/auth";
-import { auth } from "../../config/firebase";
+import { auth } from "../../config/auth";
 import { User, Lock, LogIn } from "lucide-react";
 import styles from "./LoginView.module.css";
 import Logo from "../../components/Logo/Logo";
@@ -28,7 +28,7 @@ const LoginView = () => {
             // Intento de conexión real con Firebase
             await signInWithEmailAndPassword(auth, email, password);
             navigate("/admin");
-        } catch (err) {
+        } catch {
             setError("Correo o contraseña incorrectos.");
         } finally {
             setLoading(false);

@@ -1,87 +1,46 @@
 // src/pages/mapa/components/map/TransportLayers.jsx
+//
+// Dibuja en el mapa los tramos (ida/vuelta) activados por el usuario:
+// una línea base semitransparente y encima guiones animados que indican el sentido.
 
+import { Fragment } from "react";
 import { Polyline, Popup } from "react-leaflet";
 import { useTranslation } from "react-i18next";
 import { formatearPesos } from "../../../../utils/tarifa";
-import styles from "./TransportLayers.module.css"; // Importamos la animación
+import styles from "./TransportLayers.module.css";
 
-/**
- * @backend-dev Componente visual de líneas animadas.
- */
-const TransportLayers = ({ rutas, rutasActivas }) => {
+const Tramo = ({ ruta, direccion }) => {
     const { t } = useTranslation();
+    const { coordenadas, color } = ruta[direccion];
+
     return (
         <>
-            {rutas.map((ruta) => {
-                const isIdaActiva = rutasActivas.includes(`${ruta.id}_ida`);
-                const isVueltaActiva = rutasActivas.includes(`${ruta.id}_vuelta`);
-
-                return (
-                    <div key={ruta.id}>
-                        {/* RENDERIZADO DE IDA */}
-                        {isIdaActiva && ruta.ida.coordenadas && ruta.ida.coordenadas.length > 0 && (
-                            <>
-                                {/* Línea Base (Semi-transparente para ver la ruta completa) */}
-                                <Polyline 
-                                    positions={ruta.ida.coordenadas} 
-                                    color={ruta.ida.color} 
-                                    weight={6} 
-                                    opacity={0.3} 
-                                />
-                                {/* Línea de Dirección (Guiones animados superpuestos) */}
-                                <Polyline 
-                                    positions={ruta.ida.coordenadas} 
-                                    color={ruta.ida.color} 
-                                    weight={6} 
-                                    opacity={1} 
-                                    dashArray="15, 15" 
-                                    className={styles["route-flow"]}
-                                >
-                                    <Popup>
-                                        <div style={{ fontFamily: "inherit", textAlign: "center" }}>
-                                            <b style={{ color: ruta.ida.color, fontSize: "14px" }}>{ruta.nombre} ({t("comun.ida")})</b>
-                                            <br/><br/>
-                                            <span style={{ fontSize: "13px" }}>{t("tarifa.diurna")}: {formatearPesos(ruta.tarifaDia)}</span><br/>
-                                            <span style={{ fontSize: "13px" }}>{t("tarifa.nocturna")}: {formatearPesos(ruta.tarifaNoche)}</span>
-                                        </div>
-                                    </Popup>
-                                </Polyline>
-                            </>
-                        )}
-
-                        {/* RENDERIZADO DE VUELTA */}
-                        {isVueltaActiva && ruta.vuelta.coordenadas && ruta.vuelta.coordenadas.length > 0 && (
-                            <>
-                                <Polyline 
-                                    positions={ruta.vuelta.coordenadas} 
-                                    color={ruta.vuelta.color} 
-                                    weight={6} 
-                                    opacity={0.3} 
-                                />
-                                <Polyline 
-                                    positions={ruta.vuelta.coordenadas} 
-                                    color={ruta.vuelta.color} 
-                                    weight={6} 
-                                    opacity={1} 
-                                    dashArray="15, 15" 
-                                    className={styles["route-flow"]}
-                                >
-                                    <Popup>
-                                        <div style={{ fontFamily: "inherit", textAlign: "center" }}>
-                                            <b style={{ color: ruta.vuelta.color, fontSize: "14px" }}>{ruta.nombre} ({t("comun.vuelta")})</b>
-                                            <br/><br/>
-                                            <span style={{ fontSize: "13px" }}>{t("tarifa.diurna")}: {formatearPesos(ruta.tarifaDia)}</span><br/>
-                                            <span style={{ fontSize: "13px" }}>{t("tarifa.nocturna")}: {formatearPesos(ruta.tarifaNoche)}</span>
-                                        </div>
-                                    </Popup>
-                                </Polyline>
-                            </>
-                        )}
+            <Polyline positions={coordenadas} pathOptions={{ color, weight: 7, opacity: 0.3 }} />
+            <Polyline positions={coordenadas} pathOptions={{ color, weight: 5, opacity: 1, dashArray: "14 14", className: styles["route-flow"] }}>
+                <Popup>
+                    <div className={styles.popup}>
+                        <strong style={{ color }}>{ruta.nombre}</strong>
+                        <span className={styles.sentido}>{t(`comun.${direccion}`)}</span>
+                        <dl className={styles.tarifas}>
+                            <dt>{t("tarifa.diurna")}</dt><dd>{formatearPesos(ruta.tarifaDia)}</dd>
+                            <dt>{t("tarifa.nocturna")}</dt><dd>{formatearPesos(ruta.tarifaNoche)}</dd>
+                        </dl>
                     </div>
-                );
-            })}
+                </Popup>
+            </Polyline>
         </>
     );
 };
 
-export default TransportLayers;
+const TransportLayers = ({ rutas, rutasActivas }) =>
+    rutas.map((ruta) => (
+        <Fragment key={ruta.id}>
+            {["ida", "vuelta"].map((direccion) =>
+                rutasActivas.includes(`${ruta.id}_${direccion}`) && ruta[direccion].coordenadas ? (
+                    <Tramo key={direccion} ruta={ruta} direccion={direccion} />
+                ) : null
+            )}
+        </Fragment>
+    ));
+
+export default TransportLayers;

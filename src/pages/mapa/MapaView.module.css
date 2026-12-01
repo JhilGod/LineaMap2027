@@ -2,3 +2,9 @@
     display: flex;
     flex: 1;
 }
+
+/* La atribución de OpenStreetMap debe verse siempre: sube junto al panel en celular */
+.container :global(.leaflet-bottom) {
+    bottom: var(--alto-panel, 0px);
+    transition: bottom 0.25s ease;
+}

@@ -1,17 +1,22 @@
 // src/components/protected-route/ProtectedRoute.jsx
 
 import { Navigate } from "react-router-dom";
-import { useAuth } from "../../context/AuthProvider";
+import { useAuth } from "../../context/useAuth";
+import PantallaCarga from "../pantalla-carga/PantallaCarga";
 
 const ProtectedRoute = ({ children }) => {
-    const { usuario } = useAuth();
+    const { usuario, cargandoAuth } = useAuth();
 
-    // Si no hay sesión en Firebase, lo expulsamos al Login
+    // Mientras Firebase revisa si hay sesión, mostramos la pantalla de carga
+    if (cargandoAuth) {
+        return <PantallaCarga />;
+    }
+
+    // Si no hay sesión, se envía al login
     if (!usuario) {
         return <Navigate to="/login" replace />;
     }
 
-    // Si tiene sesión, renderizamos el contenido protegido (El panel admin)
     return children;
 };
 

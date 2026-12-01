@@ -6,7 +6,7 @@
 
 import { useState } from "react";
 import { collection, getDocs, doc, writeBatch, GeoPoint } from "firebase/firestore";
-import { db } from "../../../config/firebase";
+import { db } from "../../../config/firestore";
 import { SearchCheck, Wrench, AlertTriangle, CheckCircle2, ArrowRight, Trash2 } from "lucide-react";
 import listaStyles from "../lineas/AdminLineas.module.css";
 import styles from "./AdminMantenimiento.module.css";

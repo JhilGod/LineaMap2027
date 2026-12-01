@@ -1,35 +1,32 @@
 // src/context/AuthProvider.jsx
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { onAuthStateChanged } from "firebase/auth";
-import { auth } from "../config/firebase";
+import { auth } from "../config/auth";
+import { AuthContext } from "./AuthContext";
 
-const AuthContext = createContext(null);
-
+/**
+ * Mantiene la sesión del administrador. No bloquea la app mientras Firebase
+ * revisa la sesión: el mapa público se muestra de inmediato y solo las rutas
+ * protegidas esperan (ver ProtectedRoute).
+ */
 export const AuthProvider = ({ children }) => {
     const [usuario, setUsuario] = useState(null);
     const [cargandoAuth, setCargandoAuth] = useState(true);
 
     useEffect(() => {
-        // Firebase escucha automáticamente si el usuario inicia o cierra sesión
+        // Firebase avisa automáticamente cuando el usuario inicia o cierra sesión
         const unsubscribe = onAuthStateChanged(auth, (user) => {
             setUsuario(user);
             setCargandoAuth(false);
         });
-        
+
         return () => unsubscribe();
     }, []);
 
-    // Evitamos renderizar la app hasta saber si el usuario está logueado o no
-    if (cargandoAuth) {
-        return <div style={{ height: "100vh", display: "flex", justifyContent: "center", alignItems: "center", background: "var(--background)", color: "var(--text)" }}>Cargando sistema...</div>;
-    }
-
     return (
-        <AuthContext.Provider value={{ usuario }}>
+        <AuthContext.Provider value={{ usuario, cargandoAuth }}>
             {children}
         </AuthContext.Provider>
     );
 };
-
-export const useAuth = () => useContext(AuthContext);

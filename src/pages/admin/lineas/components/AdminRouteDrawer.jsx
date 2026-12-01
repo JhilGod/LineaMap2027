@@ -2,8 +2,8 @@
 
 import { MapContainer, TileLayer, Polyline, useMapEvents, Marker, useMap } from "react-leaflet";
 import L from "leaflet";
-import { Undo, Trash2, CircleDot, Plus, Minus, LocateFixed } from "lucide-react";
-import { renderToString } from "react-dom/server";
+import { Undo, Trash2, Plus, Minus, LocateFixed } from "lucide-react";
+import { ICONOS, svgIcono } from "../../../../utils/iconos";
 import styles from "./AdminRouteDrawer.module.css";
 import Button from "../../../../components/button/Button";
 import { BUTTON_SIZE, BUTTON_TYPE, BUTTON_RADIUS, BUTTON_ANIMATION } from "../../../../components/button/Button.constants";
@@ -62,11 +62,7 @@ const AdminRouteDrawer = ({ label, color, coordinates, onChange }) => {
     };
 
     // Le agregamos cursor de "mover" para que el usuario sepa que es arrastrable
-    const nodeIconHtml = renderToString(
-        <div style={{ color: color, backgroundColor: 'white', borderRadius: '50%', border: `2px solid ${color}`, display: 'flex', cursor: 'grab' }}>
-            <CircleDot size={12} strokeWidth={3} />
-        </div>
-    );
+    const nodeIconHtml = `<div style="color: ${color}; background-color: white; border-radius: 50%; border: 2px solid ${color}; display: flex; cursor: grab">${svgIcono(ICONOS.circleDot, { size: 12, strokeWidth: 3 })}</div>`;
     const nodeIcon = L.divIcon({ html: nodeIconHtml, className: '', iconSize: [16, 16], iconAnchor: [8, 8] });
 
     return (

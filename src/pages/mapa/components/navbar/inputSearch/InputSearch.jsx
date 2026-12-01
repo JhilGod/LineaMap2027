@@ -19,9 +19,9 @@ import { BUTTON_SIZE, BUTTON_TYPE } from "../../../../../components/button/Butto
  * @param {string} props.className - Clases CSS adicionales para el contenedor.
  * @param {string} props.type - Tipo de input (por defecto "text").
  */
-const InputSearch = ({ onClickMenu, setUbicacionBuscada, className, type, ...props }) => {
+const InputSearch = ({ onClickMenu, setUbicacionBuscada, textoInicial = "", className, type, ...props }) => {
     const { t } = useTranslation();
-    const [query, setQuery] = useState("");
+    const [query, setQuery] = useState(textoInicial);
     const [sugerencias, setSugerencias] = useState([]);
     const [mostrarSugerencias, setMostrarSugerencias] = useState(false);
     
@@ -92,7 +92,9 @@ const InputSearch = ({ onClickMenu, setUbicacionBuscada, className, type, ...pro
                     onClick={onClickMenu}
                     svgLucide={Menu}
                     buttonType={BUTTON_TYPE.OUTLINE}
-                    buttonSize={BUTTON_SIZE.AUTO} 
+                    buttonSize={BUTTON_SIZE.AUTO}
+                    aria-label={t("navbar.menu")}
+                    title={t("navbar.menu")}
                 />
                 
                 <input
@@ -104,13 +106,25 @@ const InputSearch = ({ onClickMenu, setUbicacionBuscada, className, type, ...pro
                         setQuery(e.target.value);
                         setMostrarSugerencias(true);
                     }}
-                    {...props} 
+                    onKeyDown={(e) => {
+                        // Enter elige la primera sugerencia; Escape cierra la lista
+                        if (e.key === "Enter" && sugerencias.length > 0) manejarSeleccion(sugerencias[0]);
+                        if (e.key === "Escape") setMostrarSugerencias(false);
+                    }}
+                    onBlur={() => setTimeout(() => setMostrarSugerencias(false), 200)}
+                    onFocus={() => setMostrarSugerencias(true)}
+                    aria-label={t("navbar.inputSearch")}
+                    enterKeyHint="search"
+                    {...props}
                 />
-                
+
                 <Button
                     svgLucide={Search}
                     buttonType={BUTTON_TYPE.OUTLINE}
-                    buttonSize={BUTTON_SIZE.AUTO} 
+                    buttonSize={BUTTON_SIZE.AUTO}
+                    onClick={() => sugerencias.length > 0 && manejarSeleccion(sugerencias[0])}
+                    aria-label={t("navbar.buscar")}
+                    title={t("navbar.buscar")}
                 />
             </div>
 

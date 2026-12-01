@@ -2,14 +2,18 @@
 //
 // Único lugar donde la vista pública lee datos de Firestore.
 // Devuelve siempre los datos en el formato normalizado de utils/formatos.js.
+// Usa Firestore "lite" (solo lectura puntual, sin tiempo real), que pesa mucho
+// menos que el SDK completo.
 
-import { collection, getDocs } from "firebase/firestore";
-import { db } from "../config/firebase";
+import { getFirestore, collection, getDocs } from "firebase/firestore/lite";
+import { app } from "../config/firebase";
 import { normalizarLinea, normalizarParadero } from "../utils/formatos";
 import { calcularRutasCercanas } from "../utils/radar";
 
 /** Metros alrededor de un paradero para considerar que una línea pasa por él. */
 const RADIO_PARADERO = 300;
+
+const db = getFirestore(app);
 
 export const cargarLineas = async () => {
     const snapshot = await getDocs(collection(db, "lineas"));
