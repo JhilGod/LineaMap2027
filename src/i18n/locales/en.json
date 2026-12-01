@@ -1,0 +1,74 @@
+{
+    "navbar": {
+        "inputSearch": "Search a place in Arica",
+        "cambiarTema": "Toggle theme",
+        "cambiarIdioma": "Change language",
+        "menu": "Open menu",
+        "buscar": "Search"
+    },
+    "comun": {
+        "ida": "Outbound",
+        "vuelta": "Return",
+        "linea": "Line",
+        "sinRecorrido": "Route not available yet"
+    },
+    "tarifa": {
+        "diurna": "Day",
+        "nocturna": "Night",
+        "ahora": "Fare now"
+    },
+    "sidebar": {
+        "lineas": "Lines",
+        "favoritos": "Favorites",
+        "sinFavoritos": "You have no saved stops yet.",
+        "buscarLinea": "Search line",
+        "sinResultados": "No lines with that name.",
+        "cerrar": "Close menu"
+    },
+    "radar": {
+        "tuUbicacion": "Your location",
+        "sinCercanas": "No shared taxis found within {{metros}} meters.",
+        "cercanas": "Shared taxis passing nearby",
+        "usarComoOrigen": "Start from here",
+        "origenFijado": "Starting point"
+    },
+    "viaje": {
+        "titulo": "How to get there",
+        "sinOpciones": "No direct shared taxi between your starting point and this destination.",
+        "consejoOrigen": "Turn on your location or choose a starting point to see which shared taxi to take.",
+        "toma": "Take {{linea}} ({{sentido}})",
+        "caminaHasta": "Walk {{distancia}} to the route",
+        "viaja": "Ride {{distancia}}",
+        "caminaDesde": "Get off and walk {{distancia}}",
+        "mejorOpcion": "Best option",
+        "verEnMapa": "Show on map",
+        "subida": "Get on here",
+        "bajada": "Get off here",
+        "elegirOrigen": "Choose a starting point",
+        "elegirDestino": "Search a place or long-press the map",
+        "usarMiUbicacion": "Use my location",
+        "intercambiar": "Swap start and destination",
+        "cerrar": "Close",
+        "desde": "From",
+        "hasta": "To",
+        "opciones_one": "{{count}} option",
+        "opciones_other": "{{count}} options",
+        "expandir": "Show details",
+        "contraer": "Hide details",
+        "irHastaAqui": "Go here",
+        "puntoEnMapa": "Point on the map",
+        "errorGps": "Couldn't get your location. Check the location permission.",
+        "buscandoGps": "Finding your location...",
+        "consejoMapa": "You can also long-press the map to choose a point."
+    },
+    "controles": {
+        "acercar": "Zoom in",
+        "alejar": "Zoom out",
+        "miUbicacion": "My location"
+    },
+    "paradero": {
+        "guardarFavorito": "Save to favorites",
+        "quitarFavorito": "Remove from favorites",
+        "lineasQuePasan": "Lines that stop here"
+    }
+}

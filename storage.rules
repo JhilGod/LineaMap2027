@@ -1,0 +1,33 @@
+rules_version = '2';
+
+// Reglas de seguridad de Firebase Storage para LineaMap.
+//
+// - Cualquiera puede VER las fotos de paraderos (la app es pública).
+// - Solo los ADMINISTRADORES (usuarios con documento en la colección "admins"
+//   de Firestore, igual que en firestore.rules) pueden subir o borrar.
+// - Solo se aceptan imágenes de hasta 5 MB (la app las comprime antes a ~300 KB).
+//
+// Cómo publicar: Consola de Firebase -> Storage -> Reglas -> pegar -> Publicar.
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function esAdmin() {
+      return request.auth != null
+        && firestore.exists(/databases/(default)/documents/admins/$(request.auth.uid));
+    }
+
+    match /paraderos/{archivo} {
+      allow read: if true;
+      allow create, update: if esAdmin()
+        && request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+      allow delete: if esAdmin();
+    }
+
+    // Todo lo demás queda cerrado.
+    match /{todo=**} {
+      allow read, write: if false;
+    }
+  }
+}

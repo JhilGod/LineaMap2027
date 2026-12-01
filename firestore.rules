@@ -1,0 +1,64 @@
+rules_version = '2';
+
+// Reglas de seguridad de Firestore para LineaMap.
+//
+// - Cualquiera puede LEER líneas y paraderos (la app es pública).
+// - Solo los ADMINISTRADORES pueden crear, editar o borrar.
+// - Un administrador es un usuario de Firebase Auth cuyo UID tiene un
+//   documento en la colección "admins". Esa colección solo se edita desde la
+//   consola de Firebase, nunca desde la app.
+//
+// Por qué no basta con "request.auth != null": con la clave pública de la app
+// cualquier persona puede crearse una cuenta en Firebase Auth, aunque la app no
+// tenga botón de registro. Por eso se exige estar en la lista de "admins".
+//
+// Cómo publicar: Consola de Firebase -> Firestore Database -> Reglas ->
+// pegar este archivo -> Publicar.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function esAdmin() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function colorValido(c) {
+      return c is string && c.matches('^#[0-9a-fA-F]{6}$');
+    }
+
+    match /lineas/{id} {
+      allow read: if true;
+      allow create, update: if esAdmin()
+        && request.resource.data.nombre is string
+        && request.resource.data.nombre.size() > 0
+        && request.resource.data.tarifaDia is number
+        && request.resource.data.tarifaNoche is number
+        && colorValido(request.resource.data.color_ida)
+        && colorValido(request.resource.data.color_vuelta)
+        && request.resource.data.ruta_ida is list
+        && request.resource.data.ruta_vuelta is list;
+      allow delete: if esAdmin();
+    }
+
+    match /paraderos/{id} {
+      allow read: if true;
+      allow create, update: if esAdmin()
+        && request.resource.data.nombre is string
+        && request.resource.data.nombre.size() > 0
+        && request.resource.data.coordenadas is latlng;
+      allow delete: if esAdmin();
+    }
+
+    // Lista de administradores: solo lectura del propio documento.
+    match /admins/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    // Todo lo demás queda cerrado.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
