@@ -10,6 +10,7 @@ import AdminLineasForm from "./pages/admin/lineas/AdminLineasForm";
 // IMPORTAMOS LOS NUEVOS COMPONENTES DE PARADEROS
 import AdminParaderos from "./pages/admin/paraderos/AdminParaderos";
 import AdminParaderosForm from "./pages/admin/paraderos/AdminParaderosForm";
+import AdminMantenimiento from "./pages/admin/mantenimiento/AdminMantenimiento";
 
 const App = () => {
     return (
@@ -30,6 +31,9 @@ const App = () => {
                     <Route path="paraderos" element={<AdminParaderos />} />
                     <Route path="paraderos/nuevo" element={<AdminParaderosForm />} />
                     <Route path="paraderos/editar/:id" element={<AdminParaderosForm />} />
+
+                    {/* Revisión y limpieza de datos */}
+                    <Route path="mantenimiento" element={<AdminMantenimiento />} />
                 </Route>
 
                 <Route path="*" element={<Navigate to="/" replace />} />

@@ -15,7 +15,10 @@ Funciona en el navegador, como app de escritorio (Electron) y como app Android (
 - **Paraderos** con foto, dirección, líneas que pasan y favoritos.
 - **Español / inglés**: según el idioma del dispositivo, con botón para cambiar.
 - **Tema claro / oscuro**.
-- **Panel de administración** (`/login` → `/admin`) para registrar líneas dibujando su recorrido y paraderos.
+- **Panel de administración** (`/login` → `/admin`):
+  - registrar líneas dibujando su recorrido;
+  - registrar paraderos con foto (se comprime y se sube a Firebase Storage);
+  - **Mantenimiento**: revisa los datos, detecta duplicados y líneas sin recorrido, y los corrige con un clic.
 
 ## Tecnologías
 
@@ -24,7 +27,7 @@ Funciona en el navegador, como app de escritorio (Electron) y como app Android (
 | Interfaz | React 19 + Vite |
 | Mapa | Leaflet + React Leaflet, mapas de OpenStreetMap |
 | Búsqueda de lugares | Nominatim (OpenStreetMap) |
-| Datos y login | Firebase (Firestore + Authentication) |
+| Datos, login y fotos | Firebase (Firestore + Authentication + Storage) |
 | Cálculos geográficos | Turf + planificador propio (`src/utils/planificador.js`) |
 | Idiomas | i18next |
 | Escritorio / Android | Electron / Capacitor |
@@ -47,6 +50,7 @@ Funciona en el navegador, como app de escritorio (Electron) y como app Android (
 ├── electron/            App de escritorio
 ├── scripts/             Herramientas (normalizar datos de Firestore)
 ├── firestore.rules      Reglas de seguridad de Firestore
+├── storage.rules        Reglas de seguridad de Storage (fotos)
 ├── docs/                Arquitectura y diagramas
 ├── note/                Requisitos y notas del proyecto
 └── backend-postgres/    Backend alternativo en PostgreSQL (archivado, ver su README)
@@ -85,13 +89,15 @@ El formato oficial está documentado en `src/utils/formatos.js`:
 
 Firestore no permite listas dentro de listas, por eso cada punto de la ruta es un objeto `{ lat, lng }`.
 
-La app también lee los formatos antiguos (rutas guardadas como texto). Para convertir los datos existentes al formato oficial:
+La app también lee los formatos antiguos (rutas guardadas como texto). Para convertir los datos existentes al formato oficial, la forma más simple es entrar al panel de administración → **Mantenimiento** → **Revisar datos** → **Aplicar cambios**. Los cambios se aplican todos juntos o ninguno.
+
+También se puede revisar desde la terminal (solo lectura):
 
 ```bash
 pnpm normalizar-datos
 ```
 
-Eso solo muestra los cambios. Para aplicarlos, con una cuenta administradora y después de exportar un respaldo desde la consola de Firebase:
+Y aplicar desde la terminal, con una cuenta administradora:
 
 ```bash
 ADMIN_EMAIL=tu@correo.cl ADMIN_PASSWORD=tu-clave pnpm normalizar-datos --aplicar
@@ -104,5 +110,6 @@ La configuración de Firebase en `src/config/firebase.js` es pública por diseñ
 1. En la consola de Firebase, abre **Authentication** y copia el **UID** de cada administrador.
 2. En **Firestore Database**, crea la colección `admins` con un documento por administrador. El ID del documento es su UID; el contenido puede ser solo `{ nombre: "..." }`.
 3. En **Firestore Database → Reglas**, pega el contenido de `firestore.rules` y presiona **Publicar**.
+4. En **Storage**, activa el servicio si no lo está (los proyectos nuevos necesitan el plan **Blaze**, que incluye uso gratuito; conviene configurar una alerta de presupuesto). Luego, en **Storage → Reglas**, pega `storage.rules` y presiona **Publicar**.
 
-Así cualquiera puede ver las líneas, pero solo los administradores pueden modificarlas.
+Así cualquiera puede ver las líneas y las fotos, pero solo los administradores pueden modificarlas.

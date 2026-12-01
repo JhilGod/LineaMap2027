@@ -16,6 +16,9 @@ App de colectivos de Arica (React + Vite + Leaflet + Firebase). Detalles en `REA
 - Firestore es la única fuente de datos. El formato oficial y los convertidores están en `src/utils/formatos.js`. Toda lectura de Firestore en la vista pública pasa por `src/services/datos.js`.
 - Firestore no acepta listas anidadas: las rutas se guardan como `[{ lat, lng }]` y en la app se usan como `[[lat, lng]]`.
 - No escribir en Firestore de producción sin autorización explícita. `pnpm normalizar-datos` sin `--aplicar` es solo lectura.
+- Fotos de paraderos: Firebase Storage, carpeta `paraderos/` (`src/services/imagenes.js`). No enlazar imágenes de Google.
+- La revisión/limpieza de datos está en `src/utils/normalizacion.js` (usada por la página Mantenimiento y por el script).
+- `firestore.rules` y `storage.rules` deben mantenerse coherentes (admins = colección `admins` por UID).
 - `backend-postgres/` está archivado y no se usa.
 
 ## Lógica clave

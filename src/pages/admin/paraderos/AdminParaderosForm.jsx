@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { doc, getDoc, addDoc, updateDoc, collection, GeoPoint } from "firebase/firestore";
 import { parseCoordenadasParadero } from "../../../utils/formatos";
+import { subirFotoParadero, borrarFotoParadero } from "../../../services/imagenes";
+import FotoParadero from "./FotoParadero";
 import { db } from "../../../config/firebase";
 import { ArrowLeft, Save, MapPin, Plus, Minus, LocateFixed } from "lucide-react";
 import { MapContainer, TileLayer, Marker, useMap, useMapEvents } from "react-leaflet";
@@ -57,6 +59,15 @@ const AdminParaderosForm = () => {
         imagen: "",
         coordenadas: null
     });
+    // Foto guardada en la base de datos al abrir el formulario (para borrarla si se reemplaza)
+    const [imagenOriginal, setImagenOriginal] = useState("");
+    // Foto elegida y aún no subida: { archivo, url de vista previa }
+    const [fotoNueva, setFotoNueva] = useState(null);
+    const cambiarFotoNueva = (nueva) => {
+        if (fotoNueva) URL.revokeObjectURL(fotoNueva.url);
+        setFotoNueva(nueva);
+    };
+    const [guardando, setGuardando] = useState(false);
 
     useEffect(() => {
         if (isEdit) {
@@ -70,6 +81,7 @@ const AdminParaderosForm = () => {
                         imagen: data.imagen || "",
                         coordenadas: parseCoordenadasParadero(data.coordenadas)
                     });
+                    setImagenOriginal(data.imagen || "");
                 }
             };
             cargarParadero();
@@ -87,23 +99,38 @@ const AdminParaderosForm = () => {
             alert("Por favor, haz clic en el mapa para establecer la ubicación del paradero.");
             return;
         }
-        // Las coordenadas se guardan siempre como GeoPoint (ver src/utils/formatos.js)
-        const payload = {
-            nombre: String(formData.nombre).trim(),
-            direccion: String(formData.direccion).trim(),
-            imagen: String(formData.imagen || "").trim(),
-            coordenadas: new GeoPoint(formData.coordenadas.latitude, formData.coordenadas.longitude)
-        };
+        setGuardando(true);
         try {
+            // 1. Si se eligió una foto nueva, se comprime y se sube a Storage
+            const imagen = fotoNueva ? await subirFotoParadero(fotoNueva.archivo) : String(formData.imagen || "").trim();
+
+            // 2. Las coordenadas se guardan siempre como GeoPoint (ver src/utils/formatos.js)
+            const payload = {
+                nombre: String(formData.nombre).trim(),
+                direccion: String(formData.direccion).trim(),
+                imagen,
+                coordenadas: new GeoPoint(formData.coordenadas.latitude, formData.coordenadas.longitude)
+            };
+
             if (isEdit) {
                 await updateDoc(doc(db, "paraderos", id), payload);
             } else {
                 await addDoc(collection(db, "paraderos"), payload);
             }
+
+            // 3. Si la foto anterior era nuestra y ya no se usa, se borra de Storage
+            if (imagenOriginal && imagenOriginal !== imagen) {
+                await borrarFotoParadero(imagenOriginal);
+            }
             navigate("/admin/paraderos");
         } catch (error) {
             console.error("Error al guardar:", error);
-            alert("Hubo un error al guardar los datos.");
+            const detalle = error.code === "permission-denied" || error.code === "storage/unauthorized"
+                ? "No tienes permiso. Verifica que tu usuario esté en la colección \"admins\"."
+                : error.message;
+            alert(`Hubo un error al guardar los datos.\n${detalle}`);
+        } finally {
+            setGuardando(false);
         }
     };
 
@@ -139,8 +166,13 @@ const AdminParaderosForm = () => {
                 </div>
 
                 <div className={styles["form-group"]}>
-                    <label>URL de la imagen (Opcional)</label>
-                    <Input name="imagen" type="url" value={formData.imagen} onChange={handleChange} className={styles["full-input"]} placeholder="https://ejemplo.com/foto.jpg" />
+                    <label>Foto del paradero (Opcional)</label>
+                    <FotoParadero
+                        urlActual={formData.imagen}
+                        fotoNueva={fotoNueva}
+                        onElegir={cambiarFotoNueva}
+                        onQuitar={() => { cambiarFotoNueva(null); setFormData(prev => ({ ...prev, imagen: "" })); }}
+                    />
                 </div>
 
                 <div className={styles["form-group"]}>
@@ -161,7 +193,7 @@ const AdminParaderosForm = () => {
 
                 <div style={{ marginTop: "20px", borderTop: "1px solid var(--muted)", paddingTop: "20px" }}>
                     <Button 
-                        type="submit" text={isEdit ? "Actualizar Paradero" : "Guardar Paradero"} svgLucide={Save} 
+                        type="submit" text={guardando ? "Guardando..." : (isEdit ? "Actualizar Paradero" : "Guardar Paradero")} svgLucide={Save} disabled={guardando} 
                         buttonType={BUTTON_TYPE.PRIMARY} buttonSize={BUTTON_SIZE.LARGE} buttonRadius={BUTTON_RADIUS.MEDIUM} 
                         buttonAnimation={BUTTON_ANIMATION.ELEVATE} style={{ width: "100%" }} 
                     />

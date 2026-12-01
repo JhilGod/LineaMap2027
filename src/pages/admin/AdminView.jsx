@@ -3,7 +3,7 @@
 import { useNavigate, NavLink, Outlet } from "react-router-dom";
 import { signOut } from "firebase/auth";
 import { auth } from "../../config/firebase";
-import { Car, MapPin, LogOut } from "lucide-react";
+import { Car, MapPin, LogOut, Wrench } from "lucide-react";
 import styles from "./AdminView.module.css";
 import Logo from "../../components/Logo/Logo";
 import Button from "../../components/button/Button";
@@ -40,6 +40,12 @@ const AdminView = () => {
                         className={({ isActive }) => isActive ? `${styles["nav-item"]} ${styles["nav-item-active"]}` : styles["nav-item"]}
                     >
                         <MapPin size={20} /> Paraderos
+                    </NavLink>
+                    <NavLink 
+                        to="/admin/mantenimiento" 
+                        className={({ isActive }) => isActive ? `${styles["nav-item"]} ${styles["nav-item-active"]}` : styles["nav-item"]}
+                    >
+                        <Wrench size={20} /> Mantenimiento
                     </NavLink>
                 </nav>
                 <div className={styles["sidebar-footer"]}>

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { collection, onSnapshot, deleteDoc, doc } from "firebase/firestore";
 import { db } from "../../../config/firebase";
+import { borrarFotoParadero } from "../../../services/imagenes";
 import { Plus, Edit, Trash2, MapPin } from "lucide-react";
 // Reutilizamos el CSS que ya creaste para las líneas para no duplicar código
 import styles from "../lineas/AdminLineas.module.css"; 
@@ -25,7 +26,10 @@ const AdminParaderos = () => {
     const eliminarParadero = async (id) => {
         if (window.confirm("¿Estás seguro de eliminar este paradero de forma permanente?")) {
             try {
+                const paradero = paraderos.find(p => p.id === id);
                 await deleteDoc(doc(db, "paraderos", id));
+                // Si tenía una foto subida por la app, también se borra de Storage
+                await borrarFotoParadero(paradero?.imagen);
             } catch (error) {
                 console.error("Error eliminando paradero:", error);
             }
